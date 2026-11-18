@@ -6,22 +6,33 @@ import java.math.RoundingMode
 
 /**
  * Leave one family out. For each family F: learn the option rules from every other family, give the compiler
- * F's base rate card only, and predict every other published price of F. Two baselines get the same inputs:
+ * F's base rate card only, and predict every other published price of F. Three baselines get the same inputs:
  *  - ratio scaling: option price = F's base price x the median option/base ratio of the other families;
  *  - nearest family: option price = F's base price + the add-on, at the same vCPU count, of the family closest to F
  *    in base price per vCPU among the families that sell that option at that vCPU count;
  *  - modal add-on: option price = F's base price + the add-on most of those families charge.
  * Results are given for all rows and without Spot, low-priority and preemptible rows.
- * Writes results/lofo.md.
+ * Writes results/lofo.md, and the wall-clock time of each list's run to results/lofo_time.md.
  */
 fun main(args: Array<String>) {
     val sb = StringBuilder("# Leave one family out\n\n")
+    val time = StringBuilder("# Leave one family out, run time\n\nMachine: ${Machine.describe()}.\n\n" +
+        "Wall-clock seconds for one run over each list, after loading it. Loading is not included.\n\n" +
+        "| List | Rows | Seconds |\n|---|---|---|\n")
     val awsFile = File(args.getOrElse(0) { "fixtures/aws/us-east-1_m5_r5_20261107.csv" })
-    sb.append(Lofo.run(Aws.load(awsFile)))
-    sb.append(Lofo.run(Azure.load(File("fixtures/azure/eastus_vm_20261115.csv.gz"))))
-    sb.append(Lofo.run(Gcp.load(File("fixtures/gcp/us-east1_compute_20261115.csv.gz"))))
+    val lists = listOf(awsFile.name to { Aws.load(awsFile) },
+        "eastus_vm_20261115.csv.gz" to { Azure.load(File("fixtures/azure/eastus_vm_20261115.csv.gz")) },
+        "us-east1_compute_20261115.csv.gz" to { Gcp.load(File("fixtures/gcp/us-east1_compute_20261115.csv.gz")) })
+    for ((name, load) in lists) {
+        val list = load()
+        val t0 = System.nanoTime()
+        sb.append(Lofo.run(list))
+        val secs = (System.nanoTime() - t0) / 1e9
+        time.appendLine("| $name | ${"%,d".format(list.rows.size)} | ${"%.1f".format(secs)} |")
+    }
     File("results").mkdirs()
     File("results/lofo.md").writeText(sb.toString())
+    File("results/lofo_time.md").writeText(time.toString())
     println(sb)
 }
 

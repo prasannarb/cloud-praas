@@ -18,8 +18,8 @@ import java.math.BigDecimal
  * Prototype cost. For each list it times Stage 1 (infer, compile, diff against the published list) and one
  * release of a 5 percent base-rate change through Stages 2 to 4 on ten regions: compile every region, validate
  * every region, shadow-bill, and launch. The release steps call the activity methods directly, without Temporal
- * orchestration or time waiting for approval, so their sum is a sum of stage medians and not a measured end-to-end
- * duration. Each step runs once to warm up and then five times, and the median is reported. The heap column adds
+ * orchestration or time waiting for approval, so their sum adds the stage medians, and no end-to-end
+ * duration was measured. Each step runs once to warm up and then five times, and the median is reported. The heap column adds
  * the heap pools' individual peaks, a conservative bound on heap use. Writes results/bench.md.
  */
 fun main() {
@@ -29,6 +29,8 @@ fun main() {
         "Google Compute Engine, us-east1" to { Gcp.load(File("fixtures/gcp/us-east1_compute_20261115.csv.gz")) })
     val rt = Runtime.getRuntime()
     val sb = StringBuilder("# Prototype cost\n\n")
+    sb.appendLine("Machine: ${praas.Machine.describe()}.")
+    sb.appendLine()
     sb.appendLine("JVM ${System.getProperty("java.version")}, ${rt.availableProcessors()} cores, max heap ${rt.maxMemory() / (1 shl 20)} MB. " +
         "Each step ran once to warm up and then five times. Times are medians in milliseconds. The release steps call the activity " +
         "methods directly, without Temporal orchestration or approval. The heap column adds the heap pools' individual peaks.")

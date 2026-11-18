@@ -26,9 +26,10 @@ import kotlin.random.Random
  * one candidate release built from the live release v0. Harmful mutations are errors a person or a tool could make
  * (a wrong price in one row, a lost or doubled row, a swapped SKU, a wrong regional factor, a mistyped entry in a
  * reviewed rule). Harmless mutations are a rerelease with no change and an allowed price change. Every candidate
- * goes through the same workflow as the release experiment and is declined at approval, so the live release
- * never moves. A harmful mutation that reaches approval has escaped every check; a harmless one stopped by a
- * check is a false positive. Writes results/mutations.md.
+ * goes through the same workflow as the release experiment. A candidate that a check stops never reaches
+ * approval, and one that passes every check is declined by the approver, so the live release never moves. A
+ * harmful mutation that reaches approval has escaped every check. A harmless one stopped by a check is a false
+ * positive. Writes results/mutations.md.
  */
 fun main(args: Array<String>) {
     val seeds = (1..(args.getOrNull(0)?.toInt() ?: 20)).toList()
@@ -135,7 +136,7 @@ class MutationStudy(private val list: PublishedList, private val root: File) {
         val sb = StringBuilder()
         sb.appendLine("# Randomized mutation study (AWS m5 and r5, ten regions)")
         sb.appendLine()
-        sb.appendLine("Seeds: ${seeds.joinToString()}. Every candidate starts from the live release v0 and is declined at approval.")
+        sb.appendLine("Seeds: ${seeds.joinToString()}. Every candidate starts from the live release v0. A candidate that a check stops never reaches approval, and one that passes every check is declined by the approver, so the live release never moves.")
         sb.appendLine("Factors are drawn from {0.5, 0.9, 0.99, 1.01, 1.1, 2, 10}; regional factor errors from {+0.01, +0.03, +0.09}.")
         sb.appendLine()
         sb.appendLine("A harmful mutation is equivalent when every region's written catalog is identical to v0 (it scaled a \$0 price, for example). Equivalent mutations change nothing, so they are counted apart and not as escapes.")

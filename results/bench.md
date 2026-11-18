@@ -1,5 +1,7 @@
 # Prototype cost
 
+Machine: 4 cores of Intel(R) Xeon(R) Processor @ 2.10GHz, 15.7 GB memory, Linux 6.18.44-fc-v595, JVM 21.0.12.1, max heap 6144 MB.
+
 JVM 21.0.12.1, 4 cores, max heap 6144 MB. Each step ran once to warm up and then five times. Times are medians in milliseconds. The release steps call the activity methods directly, without Temporal orchestration or approval. The heap column adds the heap pools' individual peaks.
 
 | List | Prices | Load | Infer | Compile | Diff | Compile 10 regions | Validate 10 regions | Shadow bill | Launch | Heap pool peaks, summed (MB) |

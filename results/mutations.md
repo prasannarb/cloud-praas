@@ -1,6 +1,6 @@
 # Randomized mutation study (AWS m5 and r5, ten regions)
 
-Seeds: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20. Every candidate starts from the live release v0 and is declined at approval.
+Seeds: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20. Every candidate starts from the live release v0. A candidate that a check stops never reaches approval, and one that passes every check is declined by the approver, so the live release never moves.
 Factors are drawn from {0.5, 0.9, 0.99, 1.01, 1.1, 2, 10}; regional factor errors from {+0.01, +0.03, +0.09}.
 
 A harmful mutation is equivalent when every region's written catalog is identical to v0 (it scaled a $0 price, for example). Equivalent mutations change nothing, so they are counted apart and not as escapes.

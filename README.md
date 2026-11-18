@@ -49,8 +49,8 @@ Each task writes its file in `results/`.
 | `./gradlew release` | Table 8. Writes `results/release.md`. |
 | `./gradlew mutate` | The mutation study, with 20 seeds by default. Writes `results/mutations.md`. |
 | `./gradlew constrained` | Azure constrained-vCPU sizes, nominal against active counts. Writes `results/constrained.md`. |
-| `./gradlew lofo --args=index.csv` | Table 7. Writes `results/lofo.md`. |
-| `./gradlew bench` | Prototype timing and peak heap for Stage 1 and one ten-region release. Writes `results/bench.md`. |
+| `./gradlew lofo --args=index.csv` | Table 7. Writes `results/lofo.md`, and its run time and machine to `results/lofo_time.md`. |
+| `./gradlew bench` | Prototype timing and peak heap for Stage 1 and one ten-region release. Writes `results/bench.md`, which names the machine. |
 
 `lofo` needs the full public AWS EC2 list for us-east-1, version `20261107002852`, which is too
 large to include. Download it from
