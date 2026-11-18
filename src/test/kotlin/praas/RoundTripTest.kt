@@ -189,4 +189,25 @@ class RoundTripTest {
         assertEquals("v3", store.current())
         dir.deleteRecursively()
     }
+
+    @Test
+    fun `a release id is bound to one digest, so a failed attempt is never counted as launched`() {
+        val dir = kotlin.io.path.createTempDirectory("store5").toFile()
+        val store = Store(dir, aws.schema)
+        val k = aws.rows.first().key
+        val r = listOf("r01")
+        for ((v, p) in listOf("v0" to "0", "v1" to "1", "v2" to "2")) store.writeVersion("r01", v, listOf(Triple(k, "sku", BigDecimal(p))))
+        fun d(v: String) = store.releaseDigest(r, v)
+        store.flipIf(null, "v0", r, d("v0"))
+        assertFailsWith<IllegalStateException> { store.flipIf("v0", "v1", r, d("v1"), crash = "before-rename") }
+        // Versions are immutable, so v1 cannot be rewritten with other content under the same id.
+        assertFailsWith<IllegalStateException> { store.writeVersion("r01", "v1", listOf(Triple(k, "sku", BigDecimal("1.5")))) }
+        store.flipIf("v0", "v1", r, d("v1"))
+        store.flipIf("v1", "v2", r, d("v2"))
+        // Later launches from v1 prove only that v1's own digest went live, never another digest under the same id.
+        assertTrue(store.launched("v1", d("v1")))
+        assertTrue(!store.launched("v1", "0".repeat(64)))
+        assertEquals("v2", store.current())
+        dir.deleteRecursively()
+    }
 }

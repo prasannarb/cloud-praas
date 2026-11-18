@@ -112,6 +112,10 @@ class Store(val root: File, val schema: Schema) {
                 check(releaseDigest(regions, release) == digest) { "launch of $release refused: content differs from what was approved" }
                 // Record the intent before the rename. If the process dies between the rename and the receipt,
                 // the intent plus either the live pointer or a later launch from this release proves it went live.
+                // A release id names one content. Reusing it for different content would make the records ambiguous.
+                check(!receipts.exists() || receipts.readLines().none { it.split(" ").let { p -> p[1] == release && p[2] != digest } }) {
+                    "launch of $release refused: this release id was already used for other content"
+                }
                 record("prepared", expected, release, digest)
                 if (crash == "before-rename") error("simulated crash before the rename")
                 flip(release)
@@ -140,6 +144,8 @@ class Store(val root: File, val schema: Schema) {
         if (lines.any { it[0] == "done" && it[1] == release && it[2] == digest }) return true
         val prep = lines.indexOfFirst { it[0] == "prepared" && it[1] == release && it[2] == digest }
         if (prep < 0) return false
+        // A release id is bound to one digest, so later evidence about the id is evidence about this digest.
+        if (lines.any { it[1] == release && it[2] != digest }) return false
         return current() == release || lines.drop(prep + 1).any { it[3] == release }
     }
 
