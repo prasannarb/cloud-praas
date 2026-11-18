@@ -1,0 +1,108 @@
+{
+ "us-west-2": {
+  "on_demand_keys": 107269,
+  "common_with_us_east_1": 65104,
+  "only_us_east_1": 682,
+  "only_here": 880,
+  "families_compared": 180,
+  "families_with_one_base_ratio": 180,
+  "median_family_ratio": 1.0,
+  "option_rows_compared": 59495,
+  "option_addon_same_dollars_as_us_east_1": 59471,
+  "option_addon_scaled_by_base_ratio": 1,
+  "option_addon_other": 23
+ },
+ "eu-west-1": {
+  "on_demand_keys": 98010,
+  "common_with_us_east_1": 59006,
+  "only_us_east_1": 10526,
+  "only_here": 1465,
+  "families_compared": 155,
+  "families_with_one_base_ratio": 128,
+  "median_family_ratio": 1.1152,
+  "option_rows_compared": 54063,
+  "option_addon_same_dollars_as_us_east_1": 50166,
+  "option_addon_scaled_by_base_ratio": 16,
+  "option_addon_other": 3881
+ },
+ "reserved_us_east_1": {
+  "configurations_with_reserved_terms": 12677,
+  "term_offers": 148711,
+  "term_completeness_violations": {},
+  "on_demand_keys_that_also_have_reserved_terms": 12677,
+  "linux_shared_discount_by_term": {
+   "1yr / All Upfront / convertible": {
+    "n": 739,
+    "median": 0.322,
+    "p10": 0.281,
+    "p90": 0.326
+   },
+   "1yr / All Upfront / standard": {
+    "n": 748,
+    "median": 0.412,
+    "p10": 0.383,
+    "p90": 0.422
+   },
+   "1yr / No Upfront / convertible": {
+    "n": 739,
+    "median": 0.273,
+    "p10": 0.23,
+    "p90": 0.278
+   },
+   "1yr / No Upfront / standard": {
+    "n": 748,
+    "median": 0.37,
+    "p10": 0.338,
+    "p90": 0.38
+   },
+   "1yr / Partial Upfront / convertible": {
+    "n": 739,
+    "median": 0.308,
+    "p10": 0.267,
+    "p90": 0.313
+   },
+   "1yr / Partial Upfront / standard": {
+    "n": 748,
+    "median": 0.4,
+    "p10": 0.37,
+    "p90": 0.411
+   },
+   "3yr / All Upfront / convertible": {
+    "n": 739,
+    "median": 0.543,
+    "p10": 0.51,
+    "p90": 0.62
+   },
+   "3yr / All Upfront / standard": {
+    "n": 749,
+    "median": 0.624,
+    "p10": 0.605,
+    "p90": 0.684
+   },
+   "3yr / No Upfront / convertible": {
+    "n": 739,
+    "median": 0.497,
+    "p10": 0.46,
+    "p90": 0.557
+   },
+   "3yr / No Upfront / standard": {
+    "n": 717,
+    "median": 0.568,
+    "p10": 0.546,
+    "p90": 0.637
+   },
+   "3yr / Partial Upfront / convertible": {
+    "n": 739,
+    "median": 0.534,
+    "p10": 0.5,
+    "p90": 0.612
+   },
+   "3yr / Partial Upfront / standard": {
+    "n": 749,
+    "median": 0.6,
+    "p10": 0.58,
+    "p90": 0.664
+   }
+  }
+ }
+}

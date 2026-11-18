@@ -5,6 +5,11 @@ import java.math.RoundingMode
 
 /** Human-readable summaries of the inferred rate rules (what a pricing team would write by hand). */
 object Rules {
+    fun describe(rule: OptionRule): String = when (rule) {
+        is OptionRule.AddPerVcpu -> if (rule.table.keys == setOf(1)) "add \$${rule.table.getValue(1).toPlainString()}" else "add " + describeAddOn(rule.table)
+        is OptionRule.Ratio -> "base × ${rule.factor.toPlainString()}"
+    }
+
     /** Describe an add-on table (vCPU -> amount) by the simplest exact rule. */
     fun describeAddOn(table: Map<Int, BigDecimal>): String {
         val pts = table.toSortedMap()
