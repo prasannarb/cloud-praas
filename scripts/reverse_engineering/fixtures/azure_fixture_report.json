@@ -1,0 +1,192 @@
+{
+  "source": {
+    "api": "https://prices.azure.com/api/retail/prices",
+    "region": "eastus",
+    "run_date_utc": "2026-11-18T08:18:48+00:00",
+    "input": "azure_fixture.json",
+    "items": 176,
+    "price_rows_incl_savings_plan": 220
+  },
+  "step1_roles": {
+    "product_attributes": [
+      "productName",
+      "skuName",
+      "armSkuName",
+      "meterName",
+      "productId",
+      "meterId"
+    ],
+    "term_attributes": [
+      "type",
+      "reservationTerm",
+      "term"
+    ],
+    "constant_fields": [
+      "unitOfMeasure",
+      "serviceFamily",
+      "location",
+      "armRegionName",
+      "isPrimaryMeterRegion",
+      "tierMinimumUnits",
+      "effectiveStartDate"
+    ]
+  },
+  "step2_5_dimensions": {
+    "sku_count": 132,
+    "excluded_as_identifier_or_text": [],
+    "excluded_as_reference_to_other_skus": [],
+    "equivalence_classes": [
+      [
+        "productName",
+        "productId"
+      ],
+      [
+        "skuName",
+        "meterName"
+      ]
+    ],
+    "roots": [
+      "productName",
+      "skuName"
+    ],
+    "encoded_keys": {},
+    "dimensions": [
+      "productName",
+      "armSkuName",
+      "skuName"
+    ],
+    "derived_attributes": {}
+  },
+  "step7_folded_dimensions": {
+    "productName": [
+      {
+        "words": [
+          "Windows"
+        ],
+        "skus_with_word": 66,
+        "fd_error_vs_known_dims": 0.5
+      }
+    ],
+    "skuName": [
+      {
+        "words": [
+          "Spot"
+        ],
+        "skus_with_word": 44,
+        "fd_error_vs_known_dims": 0.3333
+      },
+      {
+        "words": [
+          "Priority",
+          "Low"
+        ],
+        "skus_with_word": 44,
+        "fd_error_vs_known_dims": 0.3333
+      }
+    ]
+  },
+  "V1_V2_key": {
+    "dimensions": [
+      "armSkuName",
+      "folded_os",
+      "folded_offer"
+    ],
+    "distinct_values": {
+      "armSkuName": 22,
+      "folded_os": 2,
+      "folded_offer": 3
+    },
+    "skus": 132,
+    "distinct_keys": 132,
+    "colliding_keys": 0,
+    "skus_in_collisions": 0,
+    "attributes_separating_collisions": [],
+    "cartesian_product": 132,
+    "offered_share_of_cartesian_pct": 100.0
+  },
+  "V1_key_repair": {
+    "dimensions": [
+      "armSkuName",
+      "folded_os",
+      "folded_offer"
+    ],
+    "added_dimensions": [],
+    "after": {
+      "dimensions": [
+        "armSkuName",
+        "folded_os",
+        "folded_offer"
+      ],
+      "distinct_values": {
+        "armSkuName": 22,
+        "folded_os": 2,
+        "folded_offer": 3
+      },
+      "skus": 132,
+      "distinct_keys": 132,
+      "colliding_keys": 0,
+      "skus_in_collisions": 0,
+      "attributes_separating_collisions": [],
+      "cartesian_product": 132,
+      "offered_share_of_cartesian_pct": 100.0
+    }
+  },
+  "sample_canonical_keys": [
+    "Standard_E2s_v5|Linux|Standard",
+    "Standard_E2s_v5|Linux|Spot",
+    "Standard_E2s_v5|Linux|Low Priority"
+  ],
+  "step6_term_key": {
+    "key": [
+      "skuId",
+      "type",
+      "term"
+    ],
+    "duplicate_rows_left": 0
+  },
+  "sku_id_structure": {
+    "skus": 132,
+    "skuId_is_productId/suffix": 132,
+    "products": 4
+  },
+  "shared_meters": {
+    "meters": 114,
+    "meters_shared_by_several_sizes": 9,
+    "examples": [
+      [
+        "Standard_E8-2s_v5",
+        "Standard_E8-4s_v5",
+        "Standard_E8s_v5"
+      ],
+      [
+        "Standard_E8-2s_v5",
+        "Standard_E8-4s_v5",
+        "Standard_E8s_v5"
+      ],
+      [
+        "Standard_E8-2s_v5",
+        "Standard_E8-4s_v5",
+        "Standard_E8s_v5"
+      ]
+    ]
+  },
+  "V3_rate_rules": {
+    "windows_surcharge": {
+      "sizes_compared": 22,
+      "fitted_rate_per_vcpu_hour": 0.046,
+      "reproduced_pct": 72.7,
+      "vcpu_count": "nominal",
+      "constrained_sizes": 6,
+      "with_active_counts": {
+        "fitted_rate_per_vcpu_hour": 0.046,
+        "reproduced_pct": 100.0
+      }
+    },
+    "median_discount_vs_payg_pct": {
+      "Reservation 1 Year": 40.0,
+      "Reservation 3 Years": 60.0,
+      "SavingsPlan 1 Year": 35.0,
+      "SavingsPlan 3 Years": 55.0
+    }
+  }
+}

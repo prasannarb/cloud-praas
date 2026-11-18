@@ -1,0 +1,174 @@
+{
+  "source": {
+    "api": "https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus",
+    "region": "us-east1",
+    "run_date_utc": "2026-11-18T08:18:48+00:00",
+    "input": "gcp_fixture.json",
+    "skus_all_regions": 49,
+    "compute_skus_in_region": 49
+  },
+  "step1_roles": {
+    "product_attributes": [
+      "resourceGroup",
+      "usageType",
+      "geoType",
+      "usageUnit",
+      "description"
+    ],
+    "term_attributes": [],
+    "constant_fields": []
+  },
+  "step2_5_dimensions": {
+    "sku_count": 49,
+    "excluded_as_identifier_or_text": [],
+    "excluded_as_reference_to_other_skus": [],
+    "equivalence_classes": [
+      [
+        "resourceGroup",
+        "usageUnit"
+      ]
+    ],
+    "roots": [
+      "resourceGroup",
+      "geoType",
+      "usageType"
+    ],
+    "encoded_keys": {},
+    "dimensions": [
+      "resourceGroup",
+      "geoType",
+      "usageType"
+    ],
+    "derived_attributes": {}
+  },
+  "step7_folded_dimensions_in_description": [
+    {
+      "words": [
+        "Custom"
+      ],
+      "skus_with_word": 16,
+      "fd_error_vs_known_dims": 0.3265
+    },
+    {
+      "words": [
+        "N2"
+      ],
+      "skus_with_word": 12,
+      "fd_error_vs_known_dims": 0.2449
+    },
+    {
+      "words": [
+        "N2D"
+      ],
+      "skus_with_word": 12,
+      "fd_error_vs_known_dims": 0.2449
+    },
+    {
+      "words": [
+        "E2"
+      ],
+      "skus_with_word": 12,
+      "fd_error_vs_known_dims": 0.2449
+    },
+    {
+      "words": [
+        "C3"
+      ],
+      "skus_with_word": 12,
+      "fd_error_vs_known_dims": 0.2449
+    }
+  ],
+  "description_parse_rate_pct": 100.0,
+  "unparsed_examples": [],
+  "V1_V2_key": {
+    "dimensions": [
+      "series",
+      "resource",
+      "usageType",
+      "custom",
+      "sole_tenancy",
+      "geo"
+    ],
+    "distinct_values": {
+      "series": 5,
+      "resource": 2,
+      "usageType": 4,
+      "custom": 2,
+      "sole_tenancy": 1,
+      "geo": 1
+    },
+    "skus": 49,
+    "distinct_keys": 49,
+    "colliding_keys": 0,
+    "skus_in_collisions": 0,
+    "attributes_separating_collisions": [],
+    "cartesian_product": 80,
+    "offered_share_of_cartesian_pct": 61.25
+  },
+  "V1_key_repair": {
+    "dimensions": [
+      "series",
+      "resource",
+      "usageType",
+      "custom",
+      "sole_tenancy",
+      "geo"
+    ],
+    "added_dimensions": [],
+    "after": {
+      "dimensions": [
+        "series",
+        "resource",
+        "usageType",
+        "custom",
+        "sole_tenancy",
+        "geo"
+      ],
+      "distinct_values": {
+        "series": 5,
+        "resource": 2,
+        "usageType": 4,
+        "custom": 2,
+        "sole_tenancy": 1,
+        "geo": 1
+      },
+      "skus": 49,
+      "distinct_keys": 49,
+      "colliding_keys": 0,
+      "skus_in_collisions": 0,
+      "attributes_separating_collisions": [],
+      "cartesian_product": 80,
+      "offered_share_of_cartesian_pct": 61.25
+    }
+  },
+  "sample_canonical_keys": [
+    "N2|vCPU|OnDemand|Predefined|Shared|Americas",
+    "N2|vCPU|OnDemand|Custom|Shared|Americas",
+    "N2|Memory|OnDemand|Predefined|Shared|Americas"
+  ],
+  "V3a_component_completeness": {
+    "component_groups": 25,
+    "complete": 24,
+    "orphans": [
+      "C3D / Predefined / Shared / OnDemand / Americas has only vCPU"
+    ]
+  },
+  "V3b_compiled_machine_prices": {
+    "n2-standard-4 OnDemand": 0.194236,
+    "n2-standard-4 Preemptible": 0.058271,
+    "n2-standard-4 Commit1Yr": 0.122369,
+    "n2-standard-4 Commit3Yr": 0.087406,
+    "n2d-standard-8 OnDemand": 0.337968,
+    "n2d-standard-8 Preemptible": 0.10139,
+    "n2d-standard-8 Commit1Yr": 0.21292,
+    "n2d-standard-8 Commit3Yr": 0.152086,
+    "e2-standard-4 OnDemand": 0.134012,
+    "e2-standard-4 Preemptible": 0.040204,
+    "e2-standard-4 Commit1Yr": 0.084428,
+    "e2-standard-4 Commit3Yr": 0.060305,
+    "c3-standard-8 OnDemand": 0.41744,
+    "c3-standard-8 Preemptible": 0.125232,
+    "c3-standard-8 Commit1Yr": 0.262987,
+    "c3-standard-8 Commit3Yr": 0.187848
+  }
+}

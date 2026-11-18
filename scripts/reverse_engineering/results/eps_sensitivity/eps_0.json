@@ -1,0 +1,482 @@
+{
+  "source": {
+    "publication_date": "2026-11-07T00:28:52Z",
+    "version": "20261107002852",
+    "region": "us-east-1",
+    "product_family": "Compute Instance",
+    "eps": 0.0
+  },
+  "step1_roles": {
+    "product_attributes": 39,
+    "term_attributes": [
+      "TermType",
+      "EffectiveDate",
+      "StartingRange",
+      "EndingRange",
+      "Unit",
+      "RelatedTo",
+      "LeaseContractLength",
+      "PurchaseOption",
+      "OfferingClass"
+    ],
+    "constant_fields": 40
+  },
+  "step2_5_dimensions": {
+    "sku_count": 107164,
+    "excluded_as_identifier_or_text": [],
+    "excluded_as_reference_to_other_skus": [
+      "instanceSKU"
+    ],
+    "equivalence_classes": [
+      [
+        "Location",
+        "Group",
+        "Group Description",
+        "AvailabilityZone",
+        "Region Code",
+        "VPCNetworkingSupport"
+      ]
+    ],
+    "roots": [
+      "operation",
+      "usageType"
+    ],
+    "encoded_keys": {
+      "operation": [
+        "ClassicNetworkingSupport",
+        "MarketOption",
+        "License Model",
+        "Pre Installed S/W",
+        "Operating System"
+      ],
+      "usageType": [
+        "ClassicNetworkingSupport",
+        "Tenancy",
+        "CapacityStatus",
+        "Instance Type"
+      ]
+    },
+    "dimensions": [
+      "ClassicNetworkingSupport",
+      "MarketOption",
+      "Tenancy",
+      "License Model",
+      "CapacityStatus",
+      "Pre Installed S/W",
+      "Operating System",
+      "Instance Type"
+    ],
+    "derived_attributes": {
+      "Location": "ClassicNetworkingSupport",
+      "EBS Optimized": "Location",
+      "Current Generation": "Instance Type",
+      "Processor Architecture": "Instance Type",
+      "Enhanced Networking Supported": "Instance Type",
+      "Intel AVX2 Available": "Processor Features",
+      "Intel AVX Available": "Processor Features",
+      "Intel Turbo Available": "Processor Features",
+      "Instance Family Category": "Instance Type",
+      "Instance Family": "Instance Type",
+      "GPU": "Instance Type",
+      "Processor Features": "Instance Type",
+      "vCPU": "Instance Type",
+      "Clock Speed": "Instance Type",
+      "GPU Memory": "Instance Type",
+      "Physical Processor": "Instance Type",
+      "ECU": "Instance Type",
+      "Normalization Size Factor": "Instance Type",
+      "Memory": "Instance Type",
+      "Network Performance": "Instance Type",
+      "Dedicated EBS Throughput": "Instance Type",
+      "Dedicated EBS Throughput Description": "Instance Type",
+      "Storage": "Instance Type"
+    }
+  },
+  "dimension_cardinality": {
+    "ClassicNetworkingSupport": 3,
+    "MarketOption": 3,
+    "Tenancy": 5,
+    "License Model": 5,
+    "CapacityStatus": 5,
+    "Pre Installed S/W": 5,
+    "Operating System": 8,
+    "Instance Type": 1253
+  },
+  "V1_V2_key": {
+    "dimensions": [
+      "ClassicNetworkingSupport",
+      "MarketOption",
+      "Tenancy",
+      "License Model",
+      "CapacityStatus",
+      "Pre Installed S/W",
+      "Operating System",
+      "Instance Type"
+    ],
+    "distinct_values": {
+      "ClassicNetworkingSupport": 3,
+      "MarketOption": 3,
+      "Tenancy": 5,
+      "License Model": 5,
+      "CapacityStatus": 5,
+      "Pre Installed S/W": 5,
+      "Operating System": 8,
+      "Instance Type": 1253
+    },
+    "skus": 107164,
+    "distinct_keys": 107164,
+    "colliding_keys": 0,
+    "skus_in_collisions": 0,
+    "attributes_separating_collisions": [],
+    "cartesian_product": 56385000,
+    "offered_share_of_cartesian_pct": 0.19
+  },
+  "V1_key_repair": {
+    "added_dimensions": [],
+    "after": {
+      "dimensions": [
+        "ClassicNetworkingSupport",
+        "MarketOption",
+        "Tenancy",
+        "License Model",
+        "CapacityStatus",
+        "Pre Installed S/W",
+        "Operating System",
+        "Instance Type"
+      ],
+      "distinct_values": {
+        "ClassicNetworkingSupport": 3,
+        "MarketOption": 3,
+        "Tenancy": 5,
+        "License Model": 5,
+        "CapacityStatus": 5,
+        "Pre Installed S/W": 5,
+        "Operating System": 8,
+        "Instance Type": 1253
+      },
+      "skus": 107164,
+      "distinct_keys": 107164,
+      "colliding_keys": 0,
+      "skus_in_collisions": 0,
+      "attributes_separating_collisions": [],
+      "cartesian_product": 56385000,
+      "offered_share_of_cartesian_pct": 0.19
+    }
+  },
+  "V2_without_NA_or_blank": {
+    "distinct_values": {
+      "ClassicNetworkingSupport": 2,
+      "MarketOption": 2,
+      "Tenancy": 3,
+      "License Model": 3,
+      "CapacityStatus": 3,
+      "Pre Installed S/W": 3,
+      "Operating System": 6,
+      "Instance Type": 1252
+    },
+    "cartesian_product": 2433888,
+    "skus_with_every_dimension_filled": 55589
+  },
+  "sample_canonical_keys": [
+    "false|OnDemand|Shared|No License required|Used|SQL Web|RHEL|c5d.2xlarge",
+    "false|OnDemand|Dedicated|No License required|UnusedCapacityReservation|NA|SUSE|i8ge.24xlarge",
+    "false|OnDemand|Dedicated|No License required|Used|SQL Std|Red Hat Enterprise Linux with HA|x8i.24xlarge"
+  ],
+  "encoded_key_decoding": {
+    "operation": {
+      "decoded_by": "full value",
+      "dimensions": [
+        "ClassicNetworkingSupport",
+        "MarketOption",
+        "License Model",
+        "Pre Installed S/W",
+        "Operating System"
+      ],
+      "mapping": {
+        "RunInstances": "false / OnDemand / No License required / NA / Linux",
+        "RunInstances:0010": "false / OnDemand / No License required / NA / RHEL",
+        "RunInstances:000g": "false / OnDemand / No License required / NA / SUSE",
+        "RunInstances:1010": "false / OnDemand / No License required / NA / Red Hat Enterprise Linux with HA",
+        "RunInstances:0g00": "false / OnDemand / No License required / NA / Ubuntu Pro",
+        "RunInstances:0002": "false / OnDemand / No License required / NA / Windows",
+        "RunInstances:0202": "false / OnDemand / No License required / SQL Web / Windows",
+        "RunInstances:0200": "false / OnDemand / No License required / SQL Web / Linux",
+        "RunInstances:0006": "false / OnDemand / No License required / SQL Std / Windows",
+        "RunInstances:0004": "false / OnDemand / No License required / SQL Std / Linux",
+        "RunInstances:0014": "false / OnDemand / No License required / SQL Std / RHEL",
+        "RunInstances:0100": "false / OnDemand / No License required / SQL Ent / Linux"
+      },
+      "tokens_mapping_to_one_value_pct": 97.54
+    },
+    "usageType": {
+      "decoded_by": "first token",
+      "dimensions": [
+        "ClassicNetworkingSupport",
+        "Tenancy",
+        "CapacityStatus"
+      ],
+      "mapping": {
+        "BoxUsage": "false / Shared / Used",
+        "UnusedBox": "false / Shared / UnusedCapacityReservation",
+        "Reservation": "false / Shared / AllocatedCapacityReservation",
+        "DedicatedUsage": "false / Dedicated / Used",
+        "UnusedDed": "false / Dedicated / UnusedCapacityReservation",
+        "DedicatedRes": "false / Dedicated / AllocatedCapacityReservation",
+        "HostBoxUsage": "false / Host / Used",
+        "EBSOptimized": "false / NA / NA",
+        "Global-BoxUsage": "- / - / -"
+      },
+      "tokens_mapping_to_one_value_pct": 97.54
+    }
+  },
+  "step6_term_key": {
+    "key": [
+      "SKU",
+      "PurchaseOption",
+      "LeaseContractLength",
+      "OfferingClass",
+      "Unit"
+    ],
+    "duplicate_rows_left": 0,
+    "rate_code": {
+      "rows": 355375,
+      "rows_matching_SKU.OfferTermCode.suffix": 355375,
+      "distinct_suffixes": 3,
+      "suffix_examples": [
+        [
+          "6YS6EN2CT7",
+          255874
+        ],
+        [
+          "2TG2D8R56U",
+          99500
+        ],
+        [
+          "TKQXKGP374",
+          1
+        ]
+      ]
+    },
+    "offer_term_code": {
+      "offer_term_codes": 14,
+      "term_tuples": 13,
+      "bijective": false,
+      "table": {
+        "38NPMPTW36": "Reserved / 3yr / Partial Upfront / standard",
+        "4NA7Y494T4": "Reserved / 1yr / No Upfront / standard",
+        "6QCMYABX3D": "Reserved / 1yr / All Upfront / standard",
+        "7NE97W5U4E": "Reserved / 1yr / No Upfront / convertible",
+        "A429C66SYZ": "OnDemand / - / - / -",
+        "BPH4J8HBKS": "Reserved / 3yr / No Upfront / standard",
+        "CUZHX8X6JH": "Reserved / 1yr / Partial Upfront / convertible",
+        "HU7G6KETJZ": "Reserved / 1yr / Partial Upfront / standard",
+        "JRTCKXETXF": "OnDemand / - / - / -",
+        "MZU6U2429S": "Reserved / 3yr / All Upfront / convertible",
+        "NQ3QZPMQV9": "Reserved / 3yr / All Upfront / standard",
+        "R5XV2EPZQZ": "Reserved / 3yr / Partial Upfront / convertible",
+        "VJWZNREJX2": "Reserved / 1yr / All Upfront / convertible",
+        "Z2E3P23VKM": "Reserved / 3yr / No Upfront / convertible"
+      }
+    }
+  },
+  "V3_rate_rules": {
+    "base_option": "Linux / No License required / NA",
+    "base_instance_types": 1249,
+    "options": [
+      {
+        "option": "RHEL / No License required / NA",
+        "instance_types": 1244,
+        "linear_rate_per_vcpu_hour": 0.0108,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 49.6,
+        "tiered_reproduced_pct": 97.6,
+        "tiers": null
+      },
+      {
+        "option": "SUSE / No License required / NA",
+        "instance_types": 1225,
+        "linear_rate_per_vcpu_hour": 0.005208,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 0.8,
+        "tiered_reproduced_pct": 89.1,
+        "tiers": null
+      },
+      {
+        "option": "Red Hat Enterprise Linux with HA / No License required / NA",
+        "instance_types": 1216,
+        "linear_rate_per_vcpu_hour": 0.0248,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 50.1,
+        "tiered_reproduced_pct": 98.2,
+        "tiers": null
+      },
+      {
+        "option": "Ubuntu Pro / No License required / NA",
+        "instance_types": 1199,
+        "linear_rate_per_vcpu_hour": 0.00175,
+        "linear_vcpu_floor": 1,
+        "linear_reproduced_pct": 99.6,
+        "tiered_reproduced_pct": 99.6,
+        "tiers": null
+      },
+      {
+        "option": "Windows / No License required / NA",
+        "instance_types": 856,
+        "linear_rate_per_vcpu_hour": 0.046,
+        "linear_vcpu_floor": 1,
+        "linear_reproduced_pct": 89.3,
+        "tiered_reproduced_pct": 89.3,
+        "tiers": null
+      },
+      {
+        "option": "Windows / License Included - Infrastructure / NA",
+        "instance_types": 827,
+        "linear_rate_per_vcpu_hour": 0.0,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 100.0,
+        "tiered_reproduced_pct": 100.0,
+        "tiers": null
+      },
+      {
+        "option": "Windows / No License required / SQL Web",
+        "instance_types": 803,
+        "linear_rate_per_vcpu_hour": 0.0629,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 76.5,
+        "tiered_reproduced_pct": 85.9,
+        "tiers": null
+      },
+      {
+        "option": "Linux / No License required / SQL Web",
+        "instance_types": 795,
+        "linear_rate_per_vcpu_hour": 0.0169,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 97.2,
+        "tiered_reproduced_pct": 97.2,
+        "tiers": null
+      },
+      {
+        "option": "RHEL / No License required / SQL Web",
+        "instance_types": 794,
+        "linear_rate_per_vcpu_hour": 0.0277,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 49.7,
+        "tiered_reproduced_pct": 97.7,
+        "tiers": null
+      },
+      {
+        "option": "Windows / No License required / SQL Std",
+        "instance_types": 784,
+        "linear_rate_per_vcpu_hour": 0.166,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 81.2,
+        "tiered_reproduced_pct": 91.3,
+        "tiers": null
+      },
+      {
+        "option": "Windows / License Included - Infrastructure / SQL Web",
+        "instance_types": 780,
+        "linear_rate_per_vcpu_hour": 0.0,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 99.9,
+        "tiered_reproduced_pct": 99.9,
+        "tiers": null
+      },
+      {
+        "option": "Linux / No License required / SQL Std",
+        "instance_types": 778,
+        "linear_rate_per_vcpu_hour": 0.12,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 98.1,
+        "tiered_reproduced_pct": 98.1,
+        "tiers": null
+      },
+      {
+        "option": "RHEL / No License required / SQL Std",
+        "instance_types": 777,
+        "linear_rate_per_vcpu_hour": 0.1308,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 50.5,
+        "tiered_reproduced_pct": 97.2,
+        "tiers": null
+      },
+      {
+        "option": "Windows / License Included - Infrastructure / SQL Std",
+        "instance_types": 769,
+        "linear_rate_per_vcpu_hour": 0.0,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 99.9,
+        "tiered_reproduced_pct": 99.9,
+        "tiers": null
+      },
+      {
+        "option": "Red Hat Enterprise Linux with HA / No License required / SQL Std",
+        "instance_types": 762,
+        "linear_rate_per_vcpu_hour": 0.1448,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 50.3,
+        "tiered_reproduced_pct": 97.1,
+        "tiers": null
+      },
+      {
+        "option": "Windows / Bring your own license / NA",
+        "instance_types": 750,
+        "linear_rate_per_vcpu_hour": 0.0,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 100.0,
+        "tiered_reproduced_pct": 100.0,
+        "tiers": null
+      },
+      {
+        "option": "Linux / No License required / SQL Ent",
+        "instance_types": 721,
+        "linear_rate_per_vcpu_hour": 0.375,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 98.1,
+        "tiered_reproduced_pct": 98.1,
+        "tiers": null
+      },
+      {
+        "option": "RHEL / No License required / SQL Ent",
+        "instance_types": 720,
+        "linear_rate_per_vcpu_hour": 0.3858,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 54.7,
+        "tiered_reproduced_pct": 97.1,
+        "tiers": null
+      },
+      {
+        "option": "Windows / No License required / SQL Ent",
+        "instance_types": 718,
+        "linear_rate_per_vcpu_hour": 0.421,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 91.9,
+        "tiered_reproduced_pct": 95.1,
+        "tiers": null
+      },
+      {
+        "option": "Windows / License Included - Infrastructure / SQL Ent",
+        "instance_types": 710,
+        "linear_rate_per_vcpu_hour": 0.0,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 100.0,
+        "tiered_reproduced_pct": 100.0,
+        "tiers": null
+      },
+      {
+        "option": "Red Hat Enterprise Linux with HA / No License required / SQL Ent",
+        "instance_types": 705,
+        "linear_rate_per_vcpu_hour": 0.3998,
+        "linear_vcpu_floor": 4,
+        "linear_reproduced_pct": 54.6,
+        "tiered_reproduced_pct": 97.0,
+        "tiers": null
+      }
+    ],
+    "composition_check": {
+      "rows_tested": 6034,
+      "surcharge_is_sum_of_parts": 5890,
+      "share_pct": 97.6
+    }
+  }
+}
