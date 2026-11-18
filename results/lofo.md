@@ -2,13 +2,18 @@
 
 ## AWS: AWS Price List API, AmazonEC2, us-east-1, 186 families held out one at a time
 
-Rows predicted: 98855. Families skipped (no base rows or no option rows): 0.
+Rows predicted: 98855, of which 98855 are not Spot, low-priority or preemptible. Families skipped (no base rows or no option rows): 0.
 
-| Method | Exact | Within 1% | No prediction |
-|---|---|---|---|
-| Catalog model (shared rules) | 90.2% | 98.1% | 0.4% |
-| Ratio scaling | 5.8% | 11.5% | 39.3% |
-| Nearest family | 55.0% | 62.8% | 35.7% |
+Accuracy columns count a row with no prediction as wrong. Macro exact is the mean of the families' exact shares. Dollar errors are absolute, per hour, over the rows a method predicts.
+
+All rows:
+
+| Method | Coverage | Exact | Within 1% | Macro exact | Median error ($/h) | Mean error ($/h) |
+|---|---|---|---|---|---|---|
+| Catalog model (shared rules) | 99.6% | 90.2% | 98.1% | 86.6% | 0.0000 | 0.0477 |
+| Ratio scaling | 60.7% | 5.8% | 11.5% | 5.2% | 0.2138 | 5.0833 |
+| Nearest family (per option and size) | 99.6% | 84.1% | 97.1% | 81.6% | 0.0000 | 0.0762 |
+| Modal add-on | 99.6% | 90.3% | 98.1% | 86.7% | 0.0000 | 0.0477 |
 
 Catalog model by option, largest ten:
 
@@ -29,13 +34,27 @@ Per family, share of rows the model predicts exactly: median 98%, quartiles 75% 
 
 ## Azure: Azure Retail Prices API, Virtual Machines, eastus, 349 families held out one at a time
 
-Rows predicted: 12029. Families skipped (no base rows or no option rows): 3.
+Rows predicted: 12029, of which 3696 are not Spot, low-priority or preemptible. Families skipped (no base rows or no option rows): 3.
 
-| Method | Exact | Within 1% | No prediction |
-|---|---|---|---|
-| Catalog model (shared rules) | 39.9% | 51.9% | 0.6% |
-| Ratio scaling | 22.1% | 38.0% | 0.0% |
-| Nearest family | 32.9% | 38.6% | 38.9% |
+Accuracy columns count a row with no prediction as wrong. Macro exact is the mean of the families' exact shares. Dollar errors are absolute, per hour, over the rows a method predicts.
+
+All rows:
+
+| Method | Coverage | Exact | Within 1% | Macro exact | Median error ($/h) | Mean error ($/h) |
+|---|---|---|---|---|---|---|
+| Catalog model (shared rules) | 99.4% | 39.9% | 51.9% | 44.0% | 0.0004 | 0.5283 |
+| Ratio scaling | 100.0% | 22.1% | 38.0% | 23.8% | 0.0097 | 0.5667 |
+| Nearest family (per option and size) | 98.8% | 44.6% | 51.5% | 44.6% | 0.0011 | 0.3293 |
+| Modal add-on | 98.8% | 29.3% | 31.1% | 29.3% | 0.0833 | 1.7728 |
+
+Without Spot, low-priority and preemptible rows:
+
+| Method | Coverage | Exact | Within 1% | Macro exact | Median error ($/h) | Mean error ($/h) |
+|---|---|---|---|---|---|---|
+| Catalog model (shared rules) | 98.9% | 89.4% | 92.3% | 82.5% | 0.0000 | 0.1656 |
+| Ratio scaling | 100.0% | 49.9% | 53.1% | 49.6% | 0.0001 | 1.1955 |
+| Nearest family (per option and size) | 98.9% | 89.2% | 93.0% | 81.4% | 0.0000 | 0.1304 |
+| Modal add-on | 98.9% | 88.8% | 91.6% | 82.2% | 0.0000 | 0.1912 |
 
 Catalog model by option, largest ten:
 
@@ -56,13 +75,27 @@ Per family, share of rows the model predicts exactly: median 40%, quartiles 31% 
 
 ## Google Cloud: Google Cloud Billing Catalog API, Compute Engine, us-east1, 31 families held out one at a time
 
-Rows predicted: 333. Families skipped (no base rows or no option rows): 6.
+Rows predicted: 333, of which 254 are not Spot, low-priority or preemptible. Families skipped (no base rows or no option rows): 6.
 
-| Method | Exact | Within 1% | No prediction |
-|---|---|---|---|
-| Catalog model (shared rules) | 26.4% | 40.5% | 4.8% |
-| Ratio scaling | 21.0% | 48.6% | 4.8% |
-| Nearest family | 6.0% | 6.0% | 55.6% |
+Accuracy columns count a row with no prediction as wrong. Macro exact is the mean of the families' exact shares. Dollar errors are absolute, per hour, over the rows a method predicts.
+
+All rows:
+
+| Method | Coverage | Exact | Within 1% | Macro exact | Median error ($/h) | Mean error ($/h) |
+|---|---|---|---|---|---|---|
+| Catalog model (shared rules) | 95.2% | 26.4% | 40.5% | 24.7% | 0.0002 | 0.0037 |
+| Ratio scaling | 95.2% | 21.0% | 48.6% | 18.9% | 0.0000 | 0.0009 |
+| Nearest family (per option and size) | 95.2% | 6.0% | 8.4% | 6.3% | 0.0163 | 0.0157 |
+| Modal add-on | 95.2% | 10.2% | 11.7% | 9.6% | 0.0236 | 0.0211 |
+
+Without Spot, low-priority and preemptible rows:
+
+| Method | Coverage | Exact | Within 1% | Macro exact | Median error ($/h) | Mean error ($/h) |
+|---|---|---|---|---|---|---|
+| Catalog model (shared rules) | 94.5% | 34.6% | 52.4% | 34.0% | 0.0000 | 0.0028 |
+| Ratio scaling | 94.5% | 27.6% | 62.2% | 25.9% | 0.0000 | 0.0007 |
+| Nearest family (per option and size) | 94.5% | 7.9% | 9.4% | 8.6% | 0.0175 | 0.0167 |
+| Modal add-on | 94.5% | 13.4% | 15.4% | 12.9% | 0.0214 | 0.0196 |
 
 Catalog model by option, largest ten:
 
