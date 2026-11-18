@@ -1,9 +1,17 @@
 """Cross-region and reserved-term checks on the public AWS EC2 lists (same version, three regions)."""
-import csv, collections, statistics, sys, json
+import argparse, csv, collections, statistics, sys, json, os
 from decimal import Decimal
 
-D = '/tmp/claude-0/-home-user/8b6f36d2-241c-5202-bd16-bf2d391ba44f/scratchpad/aws/'
-FILES = {'us-east-1': D + 'index.csv', 'us-west-2': D + 'us-west-2.csv', 'eu-west-1': D + 'eu-west-1.csv'}
+# Paths default to folders in the repository. Download the three regional lists of version
+# 20261107002852 from https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261107002852/<region>/index.csv
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ap = argparse.ArgumentParser(description=__doc__)
+ap.add_argument('--us-east-1', dest='us_east_1', default=os.path.join(REPO, 'data', 'aws', 'us-east-1.csv'))
+ap.add_argument('--us-west-2', dest='us_west_2', default=os.path.join(REPO, 'data', 'aws', 'us-west-2.csv'))
+ap.add_argument('--eu-west-1', dest='eu_west_1', default=os.path.join(REPO, 'data', 'aws', 'eu-west-1.csv'))
+ap.add_argument('--out', default=os.path.join(REPO, 'results', 'cross_region.json'))
+args = ap.parse_args()
+FILES = {'us-east-1': args.us_east_1, 'us-west-2': args.us_west_2, 'eu-west-1': args.eu_west_1}
 
 def load(path):
     od, ri = {}, collections.defaultdict(dict)
@@ -87,4 +95,5 @@ out['reserved_us_east_1'] = {
         'p10': round(sorted(v)[len(v) // 10], 3), 'p90': round(sorted(v)[9 * len(v) // 10], 3)} for t, v in sorted(disc.items())},
 }
 print(json.dumps(out, indent=1))
-json.dump(out, open('/tmp/claude-0/-home-user/8b6f36d2-241c-5202-bd16-bf2d391ba44f/scratchpad/xregion.json', 'w'), indent=1)
+with open(args.out, 'w') as f:
+    json.dump(out, f, indent=1)

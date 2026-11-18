@@ -77,8 +77,16 @@ token in `GCP_ACCESS_TOKEN` with a quota project in `GCP_QUOTA_PROJECT`. Both sc
 The Azure script counts vCPUs by nominal size, as `Azure.kt` does. It also reports the Windows
 surcharge fit with active counts for constrained-vCPU sizes.
 
-`scripts/cross_region.py` reads the AWS lists for us-east-1, us-west-2 and eu-west-1 of the
-same version. Edit the paths at the top of the file before running it.
+`scripts/cross_region.py` reads the AWS EC2 lists for us-east-1, us-west-2 and eu-west-1, all
+version `20261107002852`, and writes `results/cross_region.json`. Each list is at
+`https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261107002852/<region>/index.csv`.
+By default the script reads them from `data/aws/us-east-1.csv`, `data/aws/us-west-2.csv` and
+`data/aws/eu-west-1.csv`. Pass `--us-east-1`, `--us-west-2`, `--eu-west-1` or `--out` to use
+other paths.
+
+```
+python3 scripts/cross_region.py --us-east-1 index.csv --us-west-2 us-west-2.csv --eu-west-1 eu-west-1.csv
+```
 
 ## Limits
 
