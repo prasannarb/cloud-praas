@@ -62,3 +62,11 @@ tasks.register<JavaExec>("constrained") {
     workingDir = rootDir
     jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Xmx6g")
 }
+
+tasks.register<JavaExec>("bench") {
+    group = "application"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("praas.release.BenchKt")
+    workingDir = rootDir
+    jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Xmx6g")
+}

@@ -16,8 +16,8 @@ no provider-internal data.
   constrained-vCPU check (`Constrained.kt`).
 - `src/main/kotlin/praas/release/`: Stages 2 to 4. Validation and shadow billing
   (`Pipeline.kt`), the region store with compare-and-swap launch (`Store.kt`), the ten-region
-  Temporal simulation with fault injection (`Simulate.kt`) and the randomized mutation study
-  (`Mutate.kt`).
+  Temporal simulation with fault injection (`Simulate.kt`), the randomized mutation study
+  (`Mutate.kt`) and the timing run (`Bench.kt`).
 - `src/test/kotlin/praas/RoundTripTest.kt`: 16 tests, including the exact round trip and the
   worked example (m5.xlarge with Windows and SQL Server Standard costs $0.856 an hour).
 - `fixtures/`: the public price lists the experiments read.
@@ -50,6 +50,7 @@ Each task writes its file in `results/`.
 | `./gradlew mutate` | The mutation study, with 20 seeds by default. Writes `results/mutations.md`. |
 | `./gradlew constrained` | Azure constrained-vCPU sizes, nominal against active counts. Writes `results/constrained.md`. |
 | `./gradlew lofo --args=index.csv` | Table 7. Writes `results/lofo.md`. |
+| `./gradlew bench` | Prototype timing and peak heap for Stage 1 and one ten-region release. Writes `results/bench.md`. |
 
 `lofo` needs the full public AWS EC2 list for us-east-1, version `20261107002852`, which is too
 large to include. Download it from

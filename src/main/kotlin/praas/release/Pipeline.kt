@@ -147,8 +147,8 @@ class ReleaseActivitiesImpl : ReleaseActivities {
             "orphan-component" -> rows.removeIf { it.first.size == "Memory" && it.first.family == model.families.first() &&
                 it.first.option == model.schema.baseOption }
         }
-        val attempt = Activity.getExecutionContext().info.attempt
-        val crash = if (fault?.kind == "crash-mid-write" && fault.region == region && attempt == 1) rows.size / 2 else null
+        // The attempt number is read only when a crash is injected, so the activity also runs outside Temporal (Bench.kt).
+        val crash = if (fault?.kind == "crash-mid-write" && fault.region == region && Activity.getExecutionContext().info.attempt == 1) rows.size / 2 else null
         lab.store.writeVersion(region, release, rows, crash)
         return rows.size
     }
