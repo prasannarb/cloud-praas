@@ -99,7 +99,7 @@ class Store(val root: File, val schema: Schema) {
      * pass its manifest check and match the approved [digest]. Otherwise the launch fails and the pointer
      * does not move, so a stale or losing candidate can never replace a newer release.
      */
-    fun flipIf(expected: String?, release: String, regions: List<String>, digest: String) {
+    fun flipIf(expected: String?, release: String, regions: List<String>, digest: String, crash: String? = null) {
         val lock = File(root, ".launch.lock")
         java.io.RandomAccessFile(lock, "rw").channel.use { ch ->
             ch.lock().use {
@@ -110,7 +110,12 @@ class Store(val root: File, val schema: Schema) {
                 check(current() == expected) { "launch of $release refused: live release is ${current()}, validated against $expected" }
                 regions.forEach { r -> check(verifiedRead(r, release) == release) { "launch of $release refused: $r copy fails its manifest check" } }
                 check(releaseDigest(regions, release) == digest) { "launch of $release refused: content differs from what was approved" }
+                // Record the intent before the rename. If the process dies between the rename and the receipt,
+                // the intent plus either the live pointer or a later launch from this release proves it went live.
+                record("prepared", expected, release, digest)
+                if (crash == "before-rename") error("simulated crash before the rename")
                 flip(release)
+                if (crash == "after-rename") error("simulated crash after the rename")
                 receipt(expected, release, digest)
             }
         }
@@ -118,12 +123,25 @@ class Store(val root: File, val schema: Schema) {
 
     private val receipts get() = File(root, "LAUNCHES")
 
-    /** One line per completed launch: the release, its approved digest and the baseline it replaced. */
-    private fun receipt(expected: String?, release: String, digest: String) =
-        receipts.appendText("$release $digest ${expected ?: "-"}\n")
+    private fun record(kind: String, expected: String?, release: String, digest: String) =
+        receipts.appendText("$kind $release $digest ${expected ?: "-"}\n")
 
-    fun launched(release: String, digest: String) =
-        receipts.exists() && receipts.readLines().any { it.split(" ").let { p -> p[0] == release && p[1] == digest } }
+    /** One line per completed launch: the release, its approved digest and the baseline it replaced. */
+    private fun receipt(expected: String?, release: String, digest: String) = record("done", expected, release, digest)
+
+    /**
+     * True if this exact release and digest went live. A completed receipt proves it. A prepared record without
+     * a receipt proves it only if the pointer still names the release, or a later launch was validated against
+     * it, which the lock allows only while the release is live.
+     */
+    fun launched(release: String, digest: String): Boolean {
+        if (!receipts.exists()) return false
+        val lines = receipts.readLines().map { it.split(" ") }
+        if (lines.any { it[0] == "done" && it[1] == release && it[2] == digest }) return true
+        val prep = lines.indexOfFirst { it[0] == "prepared" && it[1] == release && it[2] == digest }
+        if (prep < 0) return false
+        return current() == release || lines.drop(prep + 1).any { it[3] == release }
+    }
 
     /** Atomic flip of the global pointer. */
     fun flip(release: String) {

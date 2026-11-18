@@ -42,7 +42,7 @@ First violation of each stopped release:
 - v3-j: APPROVAL was given for different content (0000000000000000000000000000000000000000000000000000000000000000), candidate is c49080143308152eee0c74c989a0032395843a27791acf4918c4a92655f6e32e
 - v4-b: LAUNCH message='launch of v4-b refused: live release is v4-a, validated against v2', type='LaunchRefused', nonRetryable=true
 
-Reader: 146 reads of all ten regions, each reading every row of every region's catalog and checking its row count and SHA-256 against the version's manifest. 0 failed that check, 0 saw more than one release, releases seen: v0, v1, v2, v4-a.
+Reader: 163 reads of all ten regions, each reading every row of every region's catalog and checking its row count and SHA-256 against the version's manifest. 0 failed that check, 0 saw more than one release, releases seen: v0, v1, v2, v4-a.
 Temporary folders left by crashed writes: 1 (no pointer leads to them).
 
 ## Azure (13974 keys per region)
@@ -59,7 +59,7 @@ First violation of each stopped release:
 - v2-a: P3 r06: A*.1|Virtual Machines|Windows|Regular|Consumption is 0.366, rules give 0.096
 - v2-b: SB2 r01: account acct-001 bill rises 33.8% (limit 10%)
 
-Reader: 14 reads of all ten regions, each reading every row of every region's catalog and checking its row count and SHA-256 against the version's manifest. 0 failed that check, 0 saw more than one release, releases seen: v0, v1.
+Reader: 13 reads of all ten regions, each reading every row of every region's catalog and checking its row count and SHA-256 against the version's manifest. 0 failed that check, 0 saw more than one release, releases seen: v0, v1.
 Temporary folders left by crashed writes: 0 (no pointer leads to them).
 
 ## Google Cloud (430 keys per region)
@@ -76,10 +76,10 @@ First violation of each stopped release:
 - v2-a: S2 r05: A2.Memory|Americas|Standard|Predefined|Shared|None is live but missing from the candidate (no retirement recorded)
 - v2-b: SB2 r01: account acct-004 bill rises 53.1% (limit 10%)
 
-Reader: 110 reads of all ten regions, each reading every row of every region's catalog and checking its row count and SHA-256 against the version's manifest. 0 failed that check, 0 saw more than one release, releases seen: v0, v1.
+Reader: 119 reads of all ten regions, each reading every row of every region's catalog and checking its row count and SHA-256 against the version's manifest. 0 failed that check, 0 saw more than one release, releases seen: v0, v1.
 Temporary folders left by crashed writes: 0 (no pointer leads to them).
 
 ## Comparison: overwrite each region in turn (AWS, no versions, no pointer)
 
 The same v0 to v1 change, copied over each region's live file one region at a time, 20 ms apart.
-Reader: 3083 reads of the first line of all ten regions (one schedule, 20 ms apart), 1742 (56.5%) saw more than one release or a file part-way through being written.
+Reader: 3897 reads of the first line of all ten regions (one schedule, 20 ms apart), 2429 (62.3%) saw more than one release or a file part-way through being written.

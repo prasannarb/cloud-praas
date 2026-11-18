@@ -166,4 +166,27 @@ class RoundTripTest {
         assertFailsWith<IllegalStateException> { store.flipIf("v1", "v2", r, "0".repeat(64)) }
         dir.deleteRecursively()
     }
+
+    @Test
+    fun `a launch interrupted after its rename is recognised even after a successor launches`() {
+        val dir = kotlin.io.path.createTempDirectory("store4").toFile()
+        val store = Store(dir, aws.schema)
+        val k = aws.rows.first().key
+        val r = listOf("r01")
+        for ((v, p) in listOf("v0" to "0", "v1" to "1", "v2" to "2", "v3" to "3")) store.writeVersion("r01", v, listOf(Triple(k, "sku", BigDecimal(p))))
+        fun d(v: String) = store.releaseDigest(r, v)
+        store.flipIf(null, "v0", r, d("v0"))
+        assertFailsWith<IllegalStateException> { store.flipIf("v0", "v1", r, d("v1"), crash = "after-rename") }
+        assertEquals("v1", store.current())
+        store.flipIf("v1", "v2", r, d("v2"))
+        store.flipIf("v0", "v1", r, d("v1"))           // retry of v1 reports success and leaves v2 live
+        assertEquals("v2", store.current())
+        // A launch that died before its rename never went live: it does not count as launched, and its retry launches it.
+        assertFailsWith<IllegalStateException> { store.flipIf("v2", "v3", r, d("v3"), crash = "before-rename") }
+        assertEquals("v2", store.current())
+        assertTrue(!store.launched("v3", d("v3")))
+        store.flipIf("v2", "v3", r, d("v3"))
+        assertEquals("v3", store.current())
+        dir.deleteRecursively()
+    }
 }
