@@ -9,7 +9,7 @@ Usage
 Source: https://prices.azure.com/api/retail/prices
 Prices change; cite the run date the script prints.
 """
-import argparse, datetime, statistics, sys, urllib.parse, urllib.request
+import argparse, datetime, os, statistics, sys, urllib.parse, urllib.request
 # ---------------------------------------------------------------------------
 # Provider-independent reverse-engineering core (identical in all three scripts)
 # ---------------------------------------------------------------------------
@@ -361,6 +361,7 @@ def main():
     tk, left = term_key(rows, "skuId", term + ["type", "term"], exclude={"effectiveStartDate"})
     rep = {
         "source": {"api": API, "region": a.region, "run_date_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                   "input": os.path.basename(a.json) if a.json else "live API",
                    "items": len(items), "price_rows_incl_savings_plan": len(rows)},
         "step1_roles": {"product_attributes": product, "term_attributes": term, "constant_fields": constant},
         "step2_5_dimensions": {k: v for k, v in d.items() if not k.startswith("_") and k != "cardinality"},

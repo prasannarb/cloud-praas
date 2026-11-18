@@ -339,6 +339,7 @@ def main():
     rep = {
         "source": {"api": API + SERVICE + "/skus", "region": a.region,
                    "run_date_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                   "input": os.path.basename(a.json) if a.json else "live API",
                    "skus_all_regions": len(skus), "compute_skus_in_region": len(mine)},
         "step1_roles": {"product_attributes": product, "term_attributes": term, "constant_fields": constant},
         "step2_5_dimensions": {k: v for k, v in d.items() if not k.startswith("_") and k != "cardinality"},

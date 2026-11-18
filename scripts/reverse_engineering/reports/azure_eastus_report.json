@@ -1,0 +1,263 @@
+{
+  "source": {
+    "api": "https://prices.azure.com/api/retail/prices",
+    "region": "eastus",
+    "run_date_utc": "2026-11-18T08:17:30+00:00",
+    "input": "azure_eastus.json",
+    "items": 16985,
+    "price_rows_incl_savings_plan": 16985
+  },
+  "step1_roles": {
+    "product_attributes": [
+      "productName",
+      "skuName",
+      "armSkuName",
+      "meterName",
+      "productId",
+      "isPrimaryMeterRegion",
+      "reservationTerm",
+      "term",
+      "meterId"
+    ],
+    "term_attributes": [
+      "type",
+      "effectiveStartDate"
+    ],
+    "constant_fields": [
+      "unitOfMeasure",
+      "serviceFamily",
+      "location",
+      "armRegionName",
+      "tierMinimumUnits"
+    ]
+  },
+  "step2_5_dimensions": {
+    "sku_count": 12469,
+    "excluded_as_identifier_or_text": [],
+    "excluded_as_reference_to_other_skus": [],
+    "equivalence_classes": [
+      [
+        "reservationTerm",
+        "term"
+      ],
+      [
+        "productName",
+        "productId"
+      ]
+    ],
+    "roots": [
+      "reservationTerm",
+      "productName",
+      "skuName"
+    ],
+    "encoded_keys": {},
+    "dimensions": [
+      "reservationTerm",
+      "productName",
+      "armSkuName",
+      "skuName"
+    ],
+    "derived_attributes": {
+      "isPrimaryMeterRegion": "skuName",
+      "meterName": "reservationTerm"
+    }
+  },
+  "step7_folded_dimensions": {
+    "productName": [
+      {
+        "words": [
+          "Machines",
+          "Virtual"
+        ],
+        "skus_with_word": 11468,
+        "fd_error_vs_known_dims": 0.014
+      },
+      {
+        "words": [
+          "Windows"
+        ],
+        "skus_with_word": 4569,
+        "fd_error_vs_known_dims": 0.3651
+      },
+      {
+        "words": [
+          "Linux"
+        ],
+        "skus_with_word": 1440,
+        "fd_error_vs_known_dims": 0.0791
+      },
+      {
+        "words": [
+          "Services",
+          "Cloud"
+        ],
+        "skus_with_word": 94,
+        "fd_error_vs_known_dims": 0.0075
+      },
+      {
+        "words": [
+          "CloudServices"
+        ],
+        "skus_with_word": 80,
+        "fd_error_vs_known_dims": 0.0064
+      }
+    ],
+    "skuName": [
+      {
+        "words": [
+          "Spot"
+        ],
+        "skus_with_word": 3702,
+        "fd_error_vs_known_dims": 0.2969
+      },
+      {
+        "words": [
+          "Low",
+          "Priority"
+        ],
+        "skus_with_word": 1970,
+        "fd_error_vs_known_dims": 0.1578
+      }
+    ]
+  },
+  "V1_V2_key": {
+    "dimensions": [
+      "reservationTerm",
+      "armSkuName",
+      "folded_os",
+      "folded_offer"
+    ],
+    "distinct_values": {
+      "reservationTerm": 5,
+      "armSkuName": 1999,
+      "folded_os": 2,
+      "folded_offer": 3
+    },
+    "skus": 12469,
+    "distinct_keys": 12293,
+    "colliding_keys": 176,
+    "skus_in_collisions": 352,
+    "attributes_separating_collisions": [
+      [
+        "meterId",
+        176
+      ],
+      [
+        "productName",
+        174
+      ],
+      [
+        "productId",
+        174
+      ],
+      [
+        "folded_series",
+        174
+      ],
+      [
+        "effectiveStartDate",
+        3
+      ]
+    ],
+    "cartesian_product": 59970,
+    "offered_share_of_cartesian_pct": 20.499
+  },
+  "V1_key_repair": {
+    "dimensions": [
+      "reservationTerm",
+      "armSkuName",
+      "folded_os",
+      "folded_offer",
+      "meterId"
+    ],
+    "added_dimensions": [
+      "meterId"
+    ],
+    "after": {
+      "dimensions": [
+        "reservationTerm",
+        "armSkuName",
+        "folded_os",
+        "folded_offer",
+        "meterId"
+      ],
+      "distinct_values": {
+        "reservationTerm": 5,
+        "armSkuName": 1999,
+        "folded_os": 2,
+        "folded_offer": 3,
+        "meterId": 8966
+      },
+      "skus": 12469,
+      "distinct_keys": 12469,
+      "colliding_keys": 0,
+      "skus_in_collisions": 0,
+      "attributes_separating_collisions": [],
+      "cartesian_product": 537691020,
+      "offered_share_of_cartesian_pct": 0.002
+    }
+  },
+  "sample_canonical_keys": [
+    "-|Standard_NC320ds_xl_RTXPRO6000BSE_v6|Windows|Spot",
+    "-|Standard_DC8as_v5|Linux|Low Priority",
+    "-|Standard_FX64mds_v2|Windows|Low Priority"
+  ],
+  "step6_term_key": {
+    "key": [
+      "skuId",
+      "type"
+    ],
+    "duplicate_rows_left": 0
+  },
+  "sku_id_structure": {
+    "skus": 12469,
+    "skuId_is_productId/suffix": 12469,
+    "products": 464
+  },
+  "shared_meters": {
+    "meters": 8962,
+    "meters_shared_by_several_sizes": 398,
+    "examples": [
+      [
+        "Standard_HB120-16rs_v2",
+        "Standard_HB120-32rs_v2",
+        "Standard_HB120-64rs_v2",
+        "Standard_HB120-96rs_v2",
+        "Standard_HB120rs_v2"
+      ],
+      [
+        "Standard_HB120-16rs_v3",
+        "Standard_HB120-32rs_v3",
+        "Standard_HB120-64rs_v3",
+        "Standard_HB120-96rs_v3",
+        "Standard_HB120rs_v3"
+      ],
+      [
+        "Standard_HB120-16rs_v3",
+        "Standard_HB120-32rs_v3",
+        "Standard_HB120-64rs_v3",
+        "Standard_HB120-96rs_v3",
+        "Standard_HB120rs_v3"
+      ]
+    ]
+  },
+  "V3_rate_rules": {
+    "windows_surcharge": {
+      "sizes_compared": 1820,
+      "fitted_rate_per_vcpu_hour": 0.046,
+      "reproduced_pct": 84.5,
+      "vcpu_count": "nominal",
+      "constrained_sizes": 275,
+      "with_active_counts": {
+        "fitted_rate_per_vcpu_hour": 0.046,
+        "reproduced_pct": 71.3
+      }
+    },
+    "median_discount_vs_payg_pct": {
+      "Reservation 1 Year": 41.0,
+      "Reservation 10 Years": 0.0,
+      "Reservation 3 Years": 62.0,
+      "Reservation 5 Years": 60.0
+    }
+  }
+}

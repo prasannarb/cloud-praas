@@ -1,0 +1,260 @@
+{
+  "source": {
+    "api": "https://cloudbilling.googleapis.com/v1/services/6F81-5844-456A/skus",
+    "region": "us-east1",
+    "run_date_utc": "2026-11-18T08:17:30+00:00",
+    "input": "gcp_skus.json",
+    "skus_all_regions": 33567,
+    "compute_skus_in_region": 582
+  },
+  "step1_roles": {
+    "product_attributes": [
+      "resourceGroup",
+      "usageType",
+      "geoType",
+      "usageUnit",
+      "description"
+    ],
+    "term_attributes": [],
+    "constant_fields": []
+  },
+  "step2_5_dimensions": {
+    "sku_count": 582,
+    "excluded_as_identifier_or_text": [],
+    "excluded_as_reference_to_other_skus": [],
+    "equivalence_classes": [],
+    "roots": [
+      "geoType",
+      "usageUnit",
+      "usageType",
+      "resourceGroup"
+    ],
+    "encoded_keys": {},
+    "dimensions": [
+      "geoType",
+      "usageUnit",
+      "usageType",
+      "resourceGroup"
+    ],
+    "derived_attributes": {}
+  },
+  "step7_folded_dimensions_in_description": [
+    {
+      "words": [
+        "Americas"
+      ],
+      "skus_with_word": 474,
+      "fd_error_vs_known_dims": 0.0034
+    },
+    {
+      "words": [
+        "running"
+      ],
+      "skus_with_word": 415,
+      "fd_error_vs_known_dims": 0.0533
+    },
+    {
+      "words": [
+        "Instance"
+      ],
+      "skus_with_word": 298,
+      "fd_error_vs_known_dims": 0.0773
+    },
+    {
+      "words": [
+        "for"
+      ],
+      "skus_with_word": 243,
+      "fd_error_vs_known_dims": 0.0911
+    },
+    {
+      "words": [
+        "Ram"
+      ],
+      "skus_with_word": 210,
+      "fd_error_vs_known_dims": 0.0223
+    },
+    {
+      "words": [
+        "v1"
+      ],
+      "skus_with_word": 174,
+      "fd_error_vs_known_dims": 0.0069
+    },
+    {
+      "words": [
+        "Core"
+      ],
+      "skus_with_word": 153,
+      "fd_error_vs_known_dims": 0.0034
+    },
+    {
+      "words": [
+        "Year"
+      ],
+      "skus_with_word": 115,
+      "fd_error_vs_known_dims": 0.0412
+    },
+    {
+      "words": [
+        "Sole",
+        "Tenancy"
+      ],
+      "skus_with_word": 93,
+      "fd_error_vs_known_dims": 0.1581
+    },
+    {
+      "words": [
+        "Premium"
+      ],
+      "skus_with_word": 65,
+      "fd_error_vs_known_dims": 0.0911
+    },
+    {
+      "words": [
+        "Custom"
+      ],
+      "skus_with_word": 64,
+      "fd_error_vs_known_dims": 0.0893
+    },
+    {
+      "words": [
+        "Years"
+      ],
+      "skus_with_word": 63,
+      "fd_error_vs_known_dims": 0.0412
+    },
+    {
+      "words": [
+        "Cpu"
+      ],
+      "skus_with_word": 60,
+      "fd_error_vs_known_dims": 0.0034
+    },
+    {
+      "words": [
+        "Nvidia"
+      ],
+      "skus_with_word": 55,
+      "fd_error_vs_known_dims": 0.0103
+    },
+    {
+      "words": [
+        "GPU"
+      ],
+      "skus_with_word": 55,
+      "fd_error_vs_known_dims": 0.0103
+    }
+  ],
+  "description_parse_rate_pct": 72.7,
+  "unparsed_examples": [
+    "Compute-optimized Sole Tenancy Instance RAM running in Americas",
+    "VM state: suspended RAM in Americas",
+    "Nvidia Tesla P4 GPU attached to DWS Defined Duration VMs running in Americas",
+    "Nvidia Tesla A100 GPU running in Americas",
+    "Spot Preemptible C4A Instance Local SSD running in Americas",
+    "Commitment v1: vGPU G4 Local SSD in South Carolina for 1 Year",
+    "Commitment v1: C4A Local SSD in Americas for 1 Year",
+    "C4N Instance Local SSD running in South Carolina"
+  ],
+  "V1_V2_key": {
+    "dimensions": [
+      "series",
+      "resource",
+      "usageType",
+      "custom",
+      "sole_tenancy",
+      "geo"
+    ],
+    "distinct_values": {
+      "series": 94,
+      "resource": 2,
+      "usageType": 5,
+      "custom": 2,
+      "sole_tenancy": 2,
+      "geo": 4
+    },
+    "skus": 423,
+    "distinct_keys": 423,
+    "colliding_keys": 0,
+    "skus_in_collisions": 0,
+    "attributes_separating_collisions": [],
+    "cartesian_product": 15040,
+    "offered_share_of_cartesian_pct": 2.812
+  },
+  "V1_key_repair": {
+    "dimensions": [
+      "series",
+      "resource",
+      "usageType",
+      "custom",
+      "sole_tenancy",
+      "geo"
+    ],
+    "added_dimensions": [],
+    "after": {
+      "dimensions": [
+        "series",
+        "resource",
+        "usageType",
+        "custom",
+        "sole_tenancy",
+        "geo"
+      ],
+      "distinct_values": {
+        "series": 94,
+        "resource": 2,
+        "usageType": 5,
+        "custom": 2,
+        "sole_tenancy": 2,
+        "geo": 4
+      },
+      "skus": 423,
+      "distinct_keys": 423,
+      "colliding_keys": 0,
+      "skus_in_collisions": 0,
+      "attributes_separating_collisions": [],
+      "cartesian_product": 15040,
+      "offered_share_of_cartesian_pct": 2.812
+    }
+  },
+  "sample_canonical_keys": [
+    "Sole Tenancy Premium for M4Ultramem224|Memory|OnDemand|Predefined|Sole tenancy|Americas",
+    "H3|Memory|Preemptible|Predefined|Shared|Americas",
+    "N2D|vCPU|Preemptible|Custom|Shared|Americas"
+  ],
+  "V3a_component_completeness": {
+    "component_groups": 225,
+    "complete": 198,
+    "orphans": [
+      "N2 Custom Extended / Predefined / Shared / Preemptible / Americas has only Memory",
+      "N2 / Predefined / Sole tenancy / OnDemand / Americas has only vCPU",
+      "M4NUltramem224 / Predefined / Shared / OnDemand / South Carolina has only vCPU",
+      "Sole Tenancy Premium for N2 / Predefined / Sole tenancy / OnDemand / Americas has only vCPU",
+      "Sole Tenancy Premium for N2D / Predefined / Sole tenancy / OnDemand / Americas has only vCPU",
+      "N4 Custom Extended / Predefined / Shared / OnDemand / Americas has only Memory",
+      "M4NUltramem224Instance / Predefined / Shared / OnDemand / South Carolina has only Memory",
+      "Memory-optimized / Predefined / Sole tenancy / OnDemand / Americas has only vCPU",
+      "Sole Tenancy / Predefined / Shared / OnDemand / Americas has only vCPU",
+      "Sole Tenancy Overcommit Premium for N2D / Predefined / Sole tenancy / OnDemand / Americas has only vCPU"
+    ]
+  },
+  "V3b_compiled_machine_prices": {
+    "n2-standard-4 OnDemand": 0.194236,
+    "n2-standard-4 Preemptible": 0.116512,
+    "n2-standard-4 Commit1Yr": 0.122364,
+    "n2-standard-4 Commit3Yr": 0.087412,
+    "n2d-standard-8 OnDemand": 0.337968,
+    "n2d-standard-8 Preemptible": 0.17976,
+    "n2d-standard-8 Commit1Yr": 0.212912,
+    "n2d-standard-8 Commit3Yr": 0.152096,
+    "e2-standard-4 OnDemand": 0.134023,
+    "e2-standard-4 Preemptible": 0.080424,
+    "e2-standard-4 Commit1Yr": 0.084434,
+    "e2-standard-4 Commit3Yr": 0.06031,
+    "c3-standard-8 OnDemand": 0.403216,
+    "c3-standard-8 Preemptible": 0.143184,
+    "c3-standard-8 Commit1Yr": 0.254032,
+    "c3-standard-8 Commit3Yr": 0.181448
+  }
+}

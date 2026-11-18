@@ -77,6 +77,13 @@ token in `GCP_ACCESS_TOKEN` with a quota project in `GCP_QUOTA_PROJECT`. Both sc
 The Azure script counts vCPUs by nominal size, as `Azure.kt` does. It also reports the Windows
 surcharge fit with active counts for constrained-vCPU sizes.
 
+`scripts/reverse_engineering/reports/` holds the JSON report of each script. The Azure and
+Google Cloud reports were produced from API responses saved on 15 November 2026, the same lists
+as the fixtures. The field `source.input` names the saved response, and `source.run_date_utc` is
+the date of the rerun. These are the reports behind the paper's numbers, such as the Windows
+surcharge that reproduces 84.5 percent of 1,820 Azure sizes and the 15,040 Google Cloud key
+combinations.
+
 `scripts/cross_region.py` reads the AWS EC2 lists for us-east-1, us-west-2 and eu-west-1, all
 version `20261107002852`, and writes `results/cross_region.json`. Each list is at
 `https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261107002852/<region>/index.csv`.
