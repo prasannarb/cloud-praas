@@ -18,7 +18,7 @@ no provider-internal data.
   (`Pipeline.kt`), the region store with compare-and-swap launch (`Store.kt`), the ten-region
   Temporal simulation with fault injection (`Simulate.kt`) and the randomized mutation study
   (`Mutate.kt`).
-- `src/test/kotlin/praas/RoundTripTest.kt`: 14 tests, including the exact round trip and the
+- `src/test/kotlin/praas/RoundTripTest.kt`: 16 tests, including the exact round trip and the
   worked example (m5.xlarge with Windows and SQL Server Standard costs $0.856 an hour).
 - `fixtures/`: the public price lists the experiments read.
   - AWS EC2 us-east-1, m5 and r5 rows, list version `20261107002852`.
@@ -44,7 +44,7 @@ Each task writes its file in `results/`.
 
 | Command | What it produces |
 | --- | --- |
-| `./gradlew test` | Runs the 14 tests. |
+| `./gradlew test` | Runs the 16 tests. |
 | `./gradlew run` | Tables 5 and 6, and Experiments D and E. Writes `results/report.md`. |
 | `./gradlew release` | Table 8. Writes `results/release.md`. |
 | `./gradlew mutate` | The mutation study, with 20 seeds by default. Writes `results/mutations.md`. |
@@ -105,9 +105,10 @@ surcharge fit with active counts for constrained-vCPU sizes.
 
 `scripts/reverse_engineering/fixtures/` holds small synthetic responses in the documented Azure
 and Google Cloud schemas, the script that makes them (`make_fixtures.py`) and the report each
-script gives on them. They test the parsers offline. No number in the paper comes from them. The synthetic Azure
-responses build the Windows surcharge from active vCPUs to exercise the parser, so their surcharge
-match with nominal counts (72.7 percent of 22 sizes) differs from the real list.
+script gives on them. They test the parsers offline. No number in the paper comes from them.
+The synthetic Azure responses build the Windows surcharge from active vCPUs to exercise the
+parser, so their surcharge match with nominal counts (72.7 percent of 22 sizes) differs from the
+real list.
 
 ```
 python3 scripts/reverse_engineering/azure_reverse_engineer.py --json scripts/reverse_engineering/fixtures/azure_fixture.json
