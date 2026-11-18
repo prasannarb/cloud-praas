@@ -105,7 +105,9 @@ surcharge fit with active counts for constrained-vCPU sizes.
 
 `scripts/reverse_engineering/fixtures/` holds small synthetic responses in the documented Azure
 and Google Cloud schemas, the script that makes them (`make_fixtures.py`) and the report each
-script gives on them. They test the parsers offline. No number in the paper comes from them.
+script gives on them. They test the parsers offline. No number in the paper comes from them. The synthetic Azure
+responses build the Windows surcharge from active vCPUs to exercise the parser, so their surcharge
+match with nominal counts (72.7 percent of 22 sizes) differs from the real list.
 
 ```
 python3 scripts/reverse_engineering/azure_reverse_engineer.py --json scripts/reverse_engineering/fixtures/azure_fixture.json
